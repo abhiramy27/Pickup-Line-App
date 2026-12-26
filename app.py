@@ -56,7 +56,10 @@ def ask_ai(picture, tone, change):
 
     client = genai.Client(
         api_key=st.secrets["GEMINI_API_KEY"],
-        http_options=types.HttpOptions(api_version="v1beta"),  # where "latest" models live
+        http_options=types.HttpOptions(
+            api_version="v1beta",  # where "latest" models live
+            timeout=30_000,  # wait at most 30 seconds (30,000 milliseconds)
+        ),
     )
     for model in MODELS:
         try:
@@ -73,8 +76,10 @@ def ask_ai(picture, tone, change):
                 ),
             )
             return response.parsed
-        except errors.ServerError as error:  # Google's side is busy or down
-            print(model, "is busy:", error)
+        except errors.ClientError:  # a problem on our side, such as a wrong key
+            raise
+        except Exception as error:  # Google is busy or too slow, so try the next model
+            print(model, "is busy or slow:", error)
     raise RuntimeError("Every model is busy")
 
 
