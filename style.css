@@ -1,0 +1,115 @@
+/* The fonts: Baloo 2 is chubby and friendly, Mukta is easy to read */
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap");
+
+/* The colours. Change these five to give the app a new look */
+:root {
+  --marigold: #ffbf2b;
+  --rani-pink: #d0105a;
+  --wine: #3a0714;
+  --bubble: #ffffff;
+  --cream: #ffe3a0;
+}
+
+/* The page */
+.stApp { background: var(--marigold); color: var(--wine); color-scheme: light; }
+.stApp header { background: transparent; }
+.stApp .block-container { max-width: 660px; padding-top: 4rem; }
+.stApp p, .stApp label, .stApp button, .stApp [data-testid="stText"] * {
+  font-family: "Mukta", sans-serif;
+  color: var(--wine);
+  font-size: 1.05rem;
+}
+.stApp [data-testid="stCaptionContainer"] p { font-size: 0.95rem; }
+.stApp [data-testid="stCaptionContainer"] { opacity: 1; }
+
+/* White bubbles: the app talking to you */
+.st-key-hello, .st-key-vibe {
+  background: var(--bubble);
+  border-radius: 34px 34px 34px 6px;
+  padding: 1.5rem 1.9rem;
+}
+.st-key-hello h1 {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 8vw, 4.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--rani-pink);
+  padding: 0.4rem 0;
+  text-wrap: balance;
+}
+.st-key-vibe { width: fit-content; max-width: 88%; padding: 1rem 1.5rem; margin-top: 1rem; }
+.st-key-vibe [data-testid="stText"] * { font-size: 1.15rem; white-space: pre-wrap; }
+
+/* The upload box */
+.stApp [data-testid="stFileUploaderDropzone"] {
+  background: var(--cream);
+  border: 2px dashed var(--wine);
+  border-radius: 22px;
+  color: var(--wine);
+}
+.stApp [data-testid="stFileUploader"] :is(span, small, div) { color: var(--wine); }
+.stApp [data-testid="stFileUploaderDropzone"] button { background: var(--bubble); border-color: var(--wine); }
+.stApp [data-testid="stFileChip"], .stApp [data-testid="stAlertContainer"] { background: var(--bubble); }
+.stApp [data-testid="stFileChip"] > div:first-child { background: var(--cream); }
+.st-key-picture img { max-height: 340px; width: auto; border-radius: 22px; }
+
+/* The buttons */
+.stApp button[data-variant="pills"],
+.st-key-changes button {
+  background: var(--cream);
+  border: 2px solid transparent;
+  border-radius: 99px;
+}
+.stApp button[data-variant="pills"][data-selected="true"] { background: var(--bubble); border-color: var(--wine); }
+.stApp button[data-testid="stBaseButton-primary"] {
+  background: var(--wine);
+  border: 0;
+  border-radius: 99px;
+  min-height: 3.6rem;
+}
+.stApp button[data-testid="stBaseButton-primary"] p {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--bubble);
+}
+.stApp button:hover { border-color: var(--wine); }
+.stApp button:focus-visible { outline: 3px solid var(--rani-pink); outline-offset: 3px; }
+
+/* Pink bubbles: the lines you can send */
+.st-key-lines [data-testid="stCode"] {
+  width: fit-content;
+  max-width: 92%;
+  margin-left: auto;
+  background: var(--rani-pink);
+  border-radius: 30px 30px 6px 30px;
+  animation: pop 0.35s ease-out;
+}
+.st-key-lines [data-testid="stCode"] pre { background: transparent; padding: 1.1rem 3.4rem 1.1rem 1.6rem; }
+.st-key-lines [data-testid="stCode"] code {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--bubble);
+}
+.st-key-lines [data-testid="stCode"] button { background: transparent; color: var(--bubble); }
+.st-key-lines [data-testid="stCode"] > div,
+.st-key-lines [data-testid="stCode"] > div * {
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+}
+.st-key-lines [data-testid="stElementContainer"] { width: 100%; }
+.st-key-lines [data-testid="stText"] {
+  width: 100%;
+  margin-bottom: 0.8rem;
+  padding-right: 0.5rem;
+  text-align: right;
+}
+.st-key-lines [data-testid="stText"] * { white-space: pre-wrap; }
+
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
